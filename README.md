@@ -17,7 +17,7 @@ emulator, and no disc in a drive once it is built. It is a fork of
 > | Your computer | Download |
 > |---|---|
 > | Windows 10 or 11 (x86-64) | `burnout3-wizard-<version>-windows-x64.zip` |
-> | Mac (Apple silicon) | `burnout3-wizard-<version>-macos.zip` |
+> | Mac (Apple silicon) | `burnout3-wizard-<version>-macos-arm64.zip` |
 > | Steam Deck or Linux PC | `burnout3-wizard-<version>-linux-x64.tar.gz` |
 <!-- /xbr:readme:download -->
 
@@ -101,8 +101,9 @@ Upstream's own screenshots, taken on its software renderer, are in
 
 F10 on the keyboard (Guide+A, or Back+L3 held on a pad) opens a menu over
 the game while it keeps running. Its pages: Render (scale, aspect,
-filtering), Shaders, Mods, Stats, Controls, Saves and Files. Most settings
-apply at once; Save keeps what you changed.
+filtering), Shaders, Pack (texture packs), Audio (the master volume), Mods,
+Stats, Controls, Saves and Files. Most settings apply at once; Save keeps
+what you changed.
 
 ![The in-game menu's Render page over a race](docs/images/menu.png)
 
@@ -122,6 +123,8 @@ The wizard also asks for the render scale before it builds.
 | **2D on guest grid** | Render | Keeps 2D art on the Xbox's pixel grid at render scale 2 and up, so tiled menus and HUD show no seams. | off |
 | **Scaling filter** | Render | How the picture is stretched to the window: nearest is crisp, linear smooth, integer whole multiples only. | nearest |
 | **Profile** | Shaders | A shader over the picture: crt-lottes, crt-lottes-fast or crt-hyllian for an old TV's look, fsr to upscale. | Off |
+| **Texture pack** | Pack | A texture pack you made from your own game files with `burnout3 enhance textures`, picked by name. | none |
+| **Master volume** | Audio | The whole game's sound, 0 to 100; 100 is as the game mixes it. | 100 |
 
 #### Render scale
 

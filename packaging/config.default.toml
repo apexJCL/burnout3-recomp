@@ -21,9 +21,37 @@ scale = 1                 # internal resolution factor: 1 (stock 640x480), 2, 3,
 aniso = 0                 # anisotropic filtering on mipmapped textures: 0 (stock,
                           # off) or 2..16; sharper ground and walls at a distance
                           # (Metal and Direct3D 11)
+snap_2d = false           # true: above scale 1, 2D batches sample their textures
+                          # on the guest grid, as at 1x (no seams between
+                          # tiles, blockier 2D art)
+ao = false                # true: ambient occlusion on the 3D scene before the
+                          # HUD, from the depth buffer (Metal and Direct3D 11;
+                          # the software renderer ignores it). Also on the
+                          # menu's Render page
+ao_strength = 1.5         # with ao: how dark full occlusion gets, 0.0 to 2.0;
+                          # out of range is clamped with a line
+ao_radius = 20.0          # with ao: the occlusion's reach in 480-line guest
+                          # pixels, 2 to 32; out of range is clamped with a line
+ao_suited = true          # false where AO does not suit the game's art
+                          # (cel-shaded): the menu says so and recommends off;
+                          # the option still works
 
 [display]
-aspect = "4:3"            # "4:3" (stock; the only ratio this toolkit pin supports)
+aspect = "4:3"            # "4:3" (stock) or wider, "16:9", "16:10", "21:9": Hor+
+                          # (Metal and Direct3D 11; the software renderer
+                          # draws 4:3)
+movie = "black"           # with a wide aspect, a full-screen movie or still:
+                          # "black" (pillarbox), "fit" (stretch), "fill" (crop).
+                          # Nothing at 4:3
+overscan = 0              # guest px cut from each side edge at present, the top
+                          # and bottom in proportion: 0 (stock) to 64, for a
+                          # border a CRT hid; ignored with a wide aspect, a
+                          # shader or the software renderer
+hud_aspect = "display"    # with a HUD mod and a wide aspect, how far the HUD
+                          # moves: "display" (the frame's edges) or a "W:H"
+                          # from 4:3 up to display.aspect
+hud_margin = 0            # with a HUD mod: guest px the edge elements move in,
+                          # 0..64
 
 [present]
 filter = "nearest"        # "nearest" (stock), "linear", "integer"
@@ -43,6 +71,10 @@ surface = "auto"          # "auto": the frame-sized surface goes to gamescope fo
                           # it to scale when the SteamOS launcher says it runs
                           # there (Steam's FSR needs scale = 1 on a Deck);
                           # "window" (the old behaviour) or "internal"
+vsync = "stock"           # "on": each frame waits for the display (no tearing,
+                          # up to a frame more latency); "off": it does not;
+                          # "stock" keeps the renderer's own (Direct3D 11 off,
+                          # the others on). Also on the menu's Render page
 # shader = "none"         # a slang preset in place of the final present (Metal
                           # and Direct3D 11): "crt-lottes", "crt-lottes-fast",
                           # "crt-hyllian", "fsr" (an upscaler) or a .slangp
@@ -51,6 +83,22 @@ surface = "auto"          # "auto": the frame-sized surface goes to gamescope fo
 # profile = "none"        # a shader profile, config/shader-profiles/<name>.toml,
                           # saved from the menu's Shaders page; "none" is stock.
                           # When set in the same file it wins over shader
+# shader_lib = ""         # the librashader library, relative to the executable;
+                          # unset: the build's own copy beside it
+shader_lines = "auto"     # what a shader gets: "guest" (the guest's line count),
+                          # "host" (the frame at render.scale) or "auto" (by the
+                          # preset's name, or a profile's own lines)
+
+[audio]
+volume = 100              # the master volume over everything the game mixes,
+                          # 0 to 100 (the square of it as a gain, so the
+                          # steps sound even); 100 is stock and touches no
+                          # sample. Also on the menu's Audio page
+
+[overlay]
+ui_scale = 1.0            # the menu's and the overlays' size over the automatic
+                          # scale, 0.75 to 2 in quarter steps: larger for a TV
+                          # across the room. Also on the menu
 
 [menu]
 enabled = true            # the in-game menu over the game: F10, Guide+A or
@@ -92,7 +140,16 @@ ram_cache = true          # the cache partition (Z:) in memory, capped at the
                           # nothing back. Costs up to 750 MB of RAM. false: the
                           # files go to hdd/Cache as stock
 
+[system]
+language = "en"           # the language the game is told the console is set
+                          # to, read at boot: en ja de fr es it ko zh pt. A
+                          # code the game does not ship (game.toml [system]
+                          # languages) gives English. Also on the menu's Game
+                          # page when the game names its languages
+
 # [textures]
-# pack = "none"           # a texture pack file; none for this title yet
+# pack = "none"           # a texture pack file, relative to the executable: one
+#                         # you made from your own dump with `burnout3 enhance
+#                         # textures build`; also on the menu's Pack page
 # font = "on"             # a pack's font-atlas entries, "on" or "off"
 # text = "on"             # a pack's baked-text entries, "on" or "off"

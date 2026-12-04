@@ -1,0 +1,5 @@
+{
+  "title": "Burnout 3: Takedown",
+  "description": "A native port of Burnout 3: Takedown (original Xbox) for Windows, the Steam Deck and macOS, made by static recompilation.",
+  "install_notes": "Download the Burnout 3: Takedown build wizard for your system from the releases page and run it. It builds the game on your computer from your own Burnout 3: Takedown disc: an Xbox disc image (.iso) or its extracted folder. No game files are included or downloaded: you need your own copy."
+}

@@ -41,25 +41,23 @@ title = "Burnout 3"
 "$$XSIMAGE" = "fdaef682abfb695e39936fe8a0300bd711df770e3773fe47003f5c681626be38"
 ".XTLID" = "b1c532b58db48815694e55c17b96e42f0dcacd7513a247be843c92a2a61c3344"
 
-# The CLI at a release tag. The commit locks the tag: a tag that names
-# another commit (moved, re-pushed) is refused. 0.7.5 and newer build the
-# player wizard ([wizard]) and publish a release with its CHANGELOG notes;
-# 0.7.7 pins the Proton the game runs on (GE-Proton11-7) in the SteamOS
-# launcher; the commit below is the floor, since it reads [public] and
-# [layout].
 [cli]
-tag = "v0.24.0"
-commit = "61c54eb11033c3927b8aa22ba4db9942b547baad"
+# The xboxrecomp-cli ./burnout3 runs: the bootstrap clones it at this release
+# tag (or commit) when it finds none; with both, the commit locks the tag (a
+# tag that names another commit, moved or re-pushed, is refused).
+# `burnout3 pins refresh` prints the newest release.
+tag = "v0.25.0"
+commit = "4bdc6ea5444d72f7ff8d6d871b8a8da0310ca619"
 url = "https://github.com/apexJCL/xboxrecomp-cli.git"
 
 [toolkit]
-# The toolkit fork's public branch, which BLiNX 2 builds on too (the
-# one-window guard and folder rows, render.aniso, Partition1\CACHE out
-# of the game folder).
+# `burnout3 setup` clones it into external/xboxrecomp at this commit: the
+# toolkit fork's public branch, which BLiNX 2 builds on too. The release tag
+# pins it too, and the commit locks it as in [cli].
 url = "https://github.com/apexJCL/xboxrecomp.git"
-tag = "blinx2-v0.17.0"
+tag = "blinx2-v0.17.2"
 branch = "blinx2/portability"
-commit = "37c06e68865042d4874c0c79c3e7f06a05e312ed"
+commit = "05d167df4958b1e6558c1abf979fceaa66a23d19"
 
 [toolchain]
 llvm_mingw = "20260922"
@@ -153,6 +151,16 @@ sources = ["dump", "loose", "paired"]
 loose = ["graphics/*", "data/*"]
 paired = ["pveh/*.bgv", "pveh/*.btv", "data/*.txd", "tracks/*/enviro.dat"]
 
+# The overlay's game colour theme (xboxrecomp-cli enhance overlay; toolkit
+# overlay.theme = game, default stock; openspec change overlay-menu-rework
+# D9). textures: the front end's textures (Frontend.txd, read by `paired`),
+# each under its first palette. accent and tint: the seeds that run gave.
+# I reviewed it, 2026-12-03.
+[overlay.theme]
+textures = ["data/frontend.txd/*/pal0"]
+accent = "#728A9C"
+tint = "#562F2F"
+
 [bench]
 # The host tree is ~/xbox-recomp/<this checkout's name>; settings such as
 # BENCH_HOST and BENCH_PREFIX go in scripts/bench.env (see
@@ -240,3 +248,12 @@ author = "carlos <4037632+apexJCL@users.noreply.github.com>"
 exclude = [".claude/**", "CLAUDE.md", "CLAUDE.local.md", ".mcp.json", "REPO_RULES.md", "TESTING.md"]
 upstream = "origin/main"
 upstream_files = ["docs/screenshots/*"]
+
+# What the public repo says about itself to recomp.fyi: `public export`
+# writes its .recomp.json from these keys (the CLI's docs/manifest.md,
+# [public.recomp]). Only what the repo vouches for: no unchecked IDs.
+[public.recomp]
+status = "released"
+# In the spec's spellings. The Steam Deck counts as Linux, so it is not
+# listed on its own; [package] targets (what gets packaged) stays apart.
+targets = ["Windows", "macOS", "Linux"]
