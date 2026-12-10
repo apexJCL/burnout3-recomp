@@ -154,7 +154,7 @@ in the layer.
 | Key | Variable | Values | Default |
 |---|---|---|---|
 | (the file) | `RECOMP_CONFIG` | a path to the player's `config.toml`, or `none` to read no file at all, not even the defaults file (`RECOMP_ENHANCE_CONFIG` is the old name) | `config/config.toml` |
-| `render.scale` | `RECOMP_RENDER_SCALE` | internal resolution factor, 1 to 4 | `1` |
+| `render.scale` | `RECOMP_RENDER_SCALE` | internal resolution factor, 1 and up; only the GPU's limits lower it | `1` |
 | `render.aniso` | `RECOMP_RENDER_ANISO` | anisotropic filtering on mipmapped textures: `0` (off) or `2` to `16` (Metal and Direct3D 11) | `0` |
 | `display.aspect` | `RECOMP_DISPLAY_ASPECT` | `4:3` (stock; the only ratio this toolkit pin supports) | `4:3` |
 | `present.filter` | `RECOMP_PRESENT_FILTER` | `nearest`, `linear`, `integer` | `nearest` |

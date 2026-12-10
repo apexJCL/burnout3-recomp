@@ -46,8 +46,8 @@ title = "Burnout 3"
 # tag (or commit) when it finds none; with both, the commit locks the tag (a
 # tag that names another commit, moved or re-pushed, is refused).
 # `burnout3 pins refresh` prints the newest release.
-tag = "v0.25.0"
-commit = "4bdc6ea5444d72f7ff8d6d871b8a8da0310ca619"
+tag = "v0.28.0"
+commit = "08c99a3aa36ff86ca15f297b58ca379abe01bde2"
 url = "https://github.com/apexJCL/xboxrecomp-cli.git"
 
 [toolkit]
@@ -55,9 +55,9 @@ url = "https://github.com/apexJCL/xboxrecomp-cli.git"
 # toolkit fork's public branch, which BLiNX 2 builds on too. The release tag
 # pins it too, and the commit locks it as in [cli].
 url = "https://github.com/apexJCL/xboxrecomp.git"
-tag = "blinx2-v0.17.2"
+tag = "blinx2-v0.17.5"
 branch = "blinx2/portability"
-commit = "05d167df4958b1e6558c1abf979fceaa66a23d19"
+commit = "f3ed095e43101f2f453abc004551174ecd2b7bd7"
 
 [toolchain]
 llvm_mingw = "20260922"
@@ -186,6 +186,19 @@ targets = ["windows", "steamos", "macos"]
 # needs, and the CLI fetches the toolkit, llvm-mingw and NSIS itself by
 # the pins in [cli], [toolkit] and its setup-pins.json.
 
+# The RecompLauncher setup screen (recomplauncher.json in each wizard
+# archive). The dumps are Redump's, read from each disc's page on
+# 2026-12-04; a copy that matches none still builds.
+[wizard.launcher]
+# The default label reads "Your Burnout 3: Takedown disc: ...".
+label = "Your Burnout 3 disc: an Xbox disc image (.iso) or its extracted folder"
+
+# https://redump.org/disc/13515/
+[[wizard.launcher.dumps]]
+name = "Burnout 3: Takedown (USA)"
+size = 7825162240
+crc32 = "602c1d40"
+
 # The wizard's open-source credits (xboxrecomp-cli docs/wizard.md,
 # Credits): this fork is ours, listed first, before the CLI's repos.
 [[wizard.credit]]
@@ -257,3 +270,17 @@ status = "released"
 # In the spec's spellings. The Steam Deck counts as Linux, so it is not
 # listed on its own; [package] targets (what gets packaged) stays apart.
 targets = ["Windows", "macOS", "Linux"]
+
+# The DecompBuddy listing (.decompbuddy.json at the public repo's root,
+# written by every export): the README's pitch and its hero shot.
+[public.decompbuddy]
+description = """\
+Burnout 3: Takedown, Criterion's 2004 crash-your-rivals racer, as a \
+native program for Windows and Apple silicon Macs, and on the Steam Deck \
+through Proton, built from your own disc by static recompilation. Every \
+mode plays, solo and two-player split-screen. On top: the console's own \
+sound mix on the emulated audio DSP, texture packs built from your own \
+disc, widescreen that shows more road, up to 4x render scale, \
+anisotropic filtering, CRT and FSR shaders, and an in-game menu. A fork \
+of sp00nznet's burnout3."""
+art = "docs/images/hero.png"

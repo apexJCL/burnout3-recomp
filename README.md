@@ -1,12 +1,61 @@
 # Burnout 3: Takedown
 
-*Burnout 3: Takedown* is Criterion's 2004 racing game, where you win by
-crashing your rivals off the road. This project turns your own copy of
-the Xbox disc into a game that runs on Windows, a Mac or a Steam Deck. No
-emulator, and no disc in a drive once it is built. It is a fork of
-[sp00nznet/burnout3](https://github.com/sp00nznet/burnout3) by sp00nz.
+<!-- xbr:badges -->
+[![Release](https://img.shields.io/github/v/release/apexJCL/burnout3-recomp)](https://github.com/apexJCL/burnout3-recomp/releases/latest) ![Windows](https://img.shields.io/badge/Windows-x64-0078D6) ![macOS](https://img.shields.io/badge/macOS-Apple%20silicon-000000?logo=apple) ![Linux](https://img.shields.io/badge/Linux-testing-FCC624?logo=linux&logoColor=black) ![Steam Deck](https://img.shields.io/badge/Steam%20Deck-Proton-1A9FFF?logo=steamdeck)
+<!-- /xbr:badges -->
 
 ![Chasing down a takedown target through town at render scale 3, on a Mac](docs/images/hero.png)
+
+A static recompilation of Criterion's 2004 Xbox racer, where you win by
+crashing your rivals off the road. The builder turns your own copy of the
+disc into a game that runs natively on Windows and Apple silicon Macs, and
+on the Steam Deck through Proton; a native Linux build is in testing. Every
+mode plays, sharper and wider than the Xbox drew it if you want. It is a
+fork of [sp00nznet/burnout3](https://github.com/sp00nznet/burnout3) by
+sp00nz.
+
+## Highlights
+
+- **Every mode, one or two players:** Race, Road Rage, Time Attack and
+  Crash solo; Race, Road Rage, Double Impact and Team Crush in split-screen;
+  and Party Crash. Two pads are connected by default.
+- **The console's own sound mix:** the game's sound programs run on the
+  emulated Xbox audio DSP, with its reverb and effect sends, not a plain
+  stereo fold.
+- **Texture packs from your own disc:** `burnout3 enhance textures` builds
+  a whole-game pack from your dump, cars and track scenery included with
+  their palettes, and the Pack page loads one by name.
+- **Widescreen without stretching:** 16:9, 16:10 or 21:9 show more road at
+  the sides ([before and after](#aspect-ratio)).
+- **Render scale with no fixed top:** draws the 3D at 2560x1920 at 4x,
+  and higher where your GPU allows, instead of the Xbox's 640x480
+  ([before and after](#render-scale)).
+- **Anisotropic filtering up to 16x:** the road stays sharp far ahead
+  ([before and after](#anisotropic-filtering)).
+- **CRT and FSR shaders:** crt-lottes, crt-hyllian or AMD's FSR over the
+  picture, chained and saved as a profile of your own.
+- **An in-game menu:** F10, Guide+A or Back+L3 opens it over the race; the
+  pad, mouse or touch drive it, and most changes apply at once.
+- **Master volume and vsync** on the menu; the stock settings stay the
+  default.
+- **Light on your machine:** the game's scratch cache stays in RAM instead
+  of being rewritten on your disk, and its waits sleep instead of holding a
+  CPU core.
+
+![A takedown: a rival rolls over after a slam into the barrier, on a Mac](docs/images/race-takedown.png)
+
+![A Concrete Kiss on the way out of town](docs/images/race-concrete-kiss.png)
+
+![The mountain road later in the same race](docs/images/race-mountain.png)
+
+Upstream's own screenshots, taken on its software renderer, are in
+[docs/screenshots](docs/screenshots).
+
+## Get started
+
+You need your own copy of the game: there is no game data or game code in
+this repository or its releases. Everything the builder makes from it stays
+on your machines.
 
 <!-- xbr:readme:download -->
 > [!TIP]
@@ -20,9 +69,6 @@ emulator, and no disc in a drive once it is built. It is a fork of
 > | Mac (Apple silicon) | `burnout3-wizard-<version>-macos-arm64.zip` |
 > | Steam Deck or Linux PC | `burnout3-wizard-<version>-linux-x64.tar.gz` |
 <!-- /xbr:readme:download -->
-
-**No game is included.** You need your own copy of Burnout 3: Takedown; everything the
-builder makes from it stays on your machines.
 
 <!-- xbr:readme:release -->
 > [!IMPORTANT]
@@ -73,7 +119,7 @@ Link are not attempted.
 |---|---|---|
 | Windows 10 or 11 | Direct3D 11 | Builds and installs; checked to start and reach Press START on Windows 11. Played and tested under Proton. |
 | Steam Deck, Linux (Proton) | Direct3D 11 (DXVK) | Plays: a scripted race runs at about 57 frames a second on the Deck. |
-| Steam Deck, Linux (native, testing) | Direct3D 11 (DXVK-native, Vulkan) | Builds with `burnout3 package linux`; boots to the title and the attract movie. Shader presets work as on Windows, except that in Steam's Game Mode they draw at the game's 640x480 and gamescope scales the result, so CRT presets show moiré there; `RECOMP_PRESENT_SURFACE=window` in `config/launch.env` draws them at the window's size instead. The keyboard is off by default, as on Windows; `RECOMP_KEYBOARD=1` in `config/launch.env` turns it on. Not in the wizard yet. |
+| Steam Deck, Linux (native, testing) | Direct3D 11 (DXVK-native, Vulkan) | Builds with `burnout3 package linux`; boots to the title and the attract movie. Not in the wizard yet. Shader presets in Game Mode and the keyboard: [docs/playing.md](docs/playing.md#platforms). |
 | Mac (Apple silicon) | Metal | Plays: the same race runs at about 55 frames a second. The title and menu music is silent. |
 
 Top known issues (all of them: [docs/playing.md](docs/playing.md#known-issues)):
@@ -86,16 +132,7 @@ Top known issues (all of them: [docs/playing.md](docs/playing.md#known-issues)):
 - On the Steam Deck the game starts in a window: add it to Steam with the
   Gamepad template.
 
-## Showcase
-
-![A takedown: a rival rolls over after a slam into the barrier, on a Mac](docs/images/race-takedown.png)
-
-![A Concrete Kiss on the way out of town](docs/images/race-concrete-kiss.png)
-
-![The mountain road later in the same race](docs/images/race-mountain.png)
-
-Upstream's own screenshots, taken on its software renderer, are in
-[docs/screenshots](docs/screenshots).
+## Features in detail
 
 ### The in-game menu
 
@@ -116,7 +153,7 @@ The wizard also asks for the render scale before it builds.
 
 | Mod | Menu page | What it does | Default |
 |---|---|---|---|
-| **Render scale** | Render | Draws the 3D at 1 to 4 times the Xbox's 640x480: sharper, slower. | 1 |
+| **Render scale** | Render | Draws the 3D at a whole multiple of the Xbox's 640x480, with no fixed top: sharper, slower. | 1 |
 | **Aspect ratio** | Render | Widescreen: 16:9, 16:10 or 21:9 show more at the sides instead of stretching the picture (from the next start). | 4:3 |
 | **Anisotropic filtering** | Render | Sharper ground and walls seen at a slant: 2, 4, 8 or 16. | 0 |
 | **Overscan crop** | Render | Crops the border an old TV hid, and zooms the rest (4:3 only). | 0 |
@@ -205,7 +242,7 @@ The rest: [docs/playing.md](docs/playing.md#troubleshooting).
 ## Report a bug
 
 [Open a bug report](https://github.com/apexJCL/burnout3-recomp/issues/new?template=bug_report.yml):
-the form asks for what we need (your game version, the build version, where
+the form asks for what I need (your game version, the build version, where
 you play, your settings and the logs). Never attach game files, a disc
 image, a save or a built bundle. Problems with the wizard or the `./burnout3`
 commands themselves go to
@@ -228,8 +265,9 @@ This repository contains **no game data and no game code**: no game files,
 assets or saves, and no lifted (recompiled) game code. `src/game/recomp/gen/` is
 generated on your machine by the pipeline and is never committed.
 
-To build it you need your own legally obtained copy of Burnout 3: Takedown. Burnout 3: Takedown and its assets belong to their owners; this project
-is not affiliated with them.
+To build it you need your own legally obtained copy of Burnout 3: Takedown.
+Burnout 3: Takedown and its assets belong to their owners; this project is
+not affiliated with them.
 A bundle made by `burnout3 package` contains your copy of the game and code
 generated from it: it is for your own machines only, and is not yours to
 redistribute.
@@ -244,9 +282,10 @@ you distribute a built binary, read [NOTICE](NOTICE) first.
 
 Built on [xboxrecomp](https://github.com/sp00nznet/xboxrecomp) by sp00nz,
 through the [apexJCL/xboxrecomp](https://github.com/apexJCL/xboxrecomp) fork, and on
-[xboxrecomp-cli](https://github.com/apexJCL/xboxrecomp-cli). 
+[xboxrecomp-cli](https://github.com/apexJCL/xboxrecomp-cli).
 This is [apexJCL/burnout3-recomp](https://github.com/apexJCL/burnout3-recomp),
 a fork of [sp00nznet/burnout3](https://github.com/sp00nznet/burnout3) by
 sp00nz, which keeps upstream's history and build; its Windows route with
-Visual Studio is in [docs/developers.md](docs/developers.md#upstreams-route-windows-and-visual-studio).
+Visual Studio is in
+[docs/developers.md](docs/developers.md#upstreams-route-windows-and-visual-studio).
 Contributors: [CONTRIBUTORS.md](CONTRIBUTORS.md).

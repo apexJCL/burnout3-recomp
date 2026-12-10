@@ -1,5 +1,6 @@
 {
   "title": "Burnout 3: Takedown",
-  "description": "A native port of Burnout 3: Takedown (original Xbox) for Windows, the Steam Deck and macOS, made by static recompilation.",
+  "description": "Burnout 3: Takedown, Criterion's 2004 crash-your-rivals racer, as a native program for Windows and Apple silicon Macs, and on the Steam Deck through Proton, built from your own disc by static recompilation. Every mode plays, solo and two-player split-screen. On top: the console's own sound mix on the emulated audio DSP, texture packs built from your own disc, widescreen that shows more road, up to 4x render scale, anisotropic filtering, CRT and FSR shaders, and an in-game menu. A fork of sp00nznet's burnout3.",
+  "art": "docs/images/hero.png",
   "install_notes": "Download the Burnout 3: Takedown build wizard for your system from the releases page and run it. It builds the game on your computer from your own Burnout 3: Takedown disc: an Xbox disc image (.iso) or its extracted folder. No game files are included or downloaded: you need your own copy."
 }
