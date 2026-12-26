@@ -77,8 +77,8 @@ paragraph until the CLI learns the per-target default.
 
 | Component | Pinned at | Where |
 |---|---|---|
-| xboxrecomp-cli (`xbr`) | tag `v0.29.0`, commit `c6e9b27` | `game.toml` `[cli]` |
-| xboxrecomp toolkit (fork) | tag `blinx2-v0.18.0`, commit `7fe42b1`, branch `blinx2/portability` | `game.toml` `[toolkit]` |
+| xboxrecomp-cli (`xbr`) | tag `v0.30.0`, commit `f642299` | `game.toml` `[cli]` |
+| xboxrecomp toolkit (fork) | tag `blinx2-v0.18.1`, commit `3ec35d7`, branch `blinx2/portability` | `game.toml` `[toolkit]` |
 | llvm-mingw | `20260922` | `game.toml` `[toolchain]` |
 
 `./burnout3 doctor` reports what is in use and whether it is the pin.

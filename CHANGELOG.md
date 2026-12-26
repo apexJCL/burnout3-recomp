@@ -10,6 +10,35 @@ the tagged commit has none.
 
 ## [Unreleased]
 
+## [2026.12.4] - 2026-12-25
+
+**A toolkit and CLI update: a D3D11 renderer fix for one-frame glitches, and
+cleaner analysis.**
+
+- **No more one-frame slabs on Windows and the Steam Deck:** the D3D11
+  renderer could hand a big batch of models a half-written vertex buffer
+  when its ring wrapped mid-batch, so a skinned model could flash as a
+  screen-wide slab for a frame (seen on BLiNX 1's ice stages). A batch
+  now always gets one unbroken piece of the ring.
+
+### For developers
+
+- **Pins:** xboxrecomp-cli v0.30.0 and toolkit blinx2-v0.18.1, up from
+  v0.29.0 and blinx2-v0.18.0 (2026.12.3). gen/ regenerates on the next
+  build: the analysis no longer lifts switch-table runs as code (2 such
+  starts in this game; no real function changes).
+- **Toolkit blinx2-v0.18.1:** the D3D11 vertex ring never wraps inside a
+  batch (one map per batch for all its streams and indices, grown for a
+  batch larger than the ring; Metal waits for its last command buffer
+  before resetting its rings; `RECOMP_PB_RING_STRESS=N` forces wraps);
+  switch-table runs and `not_function` seeds stay out of the function
+  list; `div`/`idiv` are defined for a zero divisor and `INT_MIN / -1`;
+  `tools/translation_coverage` and `tools/ghidra_naming`; mod API v18.
+- **CLI v0.30.0:** `derive` (tiered names from the names a game already
+  has, and from a peer game of the same engine), `xdklib` and `xbsdb`
+  (XDK library names), `gen_diff` (a regeneration changed names only)
+  and `cross_match`; `[pipeline] names` may be the symbol map itself.
+
 ## [2026.12.3] - 2026-12-24
 
 **A toolkit and CLI update: upstream xboxrecomp v0.19.0, saves from ordinary
