@@ -46,8 +46,8 @@ title = "Burnout 3"
 # tag (or commit) when it finds none; with both, the commit locks the tag (a
 # tag that names another commit, moved or re-pushed, is refused).
 # `burnout3 pins refresh` prints the newest release.
-tag = "v0.30.0"
-commit = "f642299ed80b74a126ee0791c1ff9262113ba310"
+tag = "v0.31.0"
+commit = "74ab69cbdadd07e63008f7ea41af0538f0ebec5f"
 url = "https://github.com/apexJCL/xboxrecomp-cli.git"
 
 [toolkit]
@@ -55,9 +55,9 @@ url = "https://github.com/apexJCL/xboxrecomp-cli.git"
 # toolkit fork's public branch, which BLiNX 2 builds on too. The release tag
 # pins it too, and the commit locks it as in [cli].
 url = "https://github.com/apexJCL/xboxrecomp.git"
-tag = "blinx2-v0.18.1"
+tag = "blinx2-v0.18.2"
 branch = "blinx2/portability"
-commit = "3ec35d77a87fbeda95e15315c2a0c99efc274849"
+commit = "1e143c6ed4807d5e596b3e23a3d610f2e2e12584"
 
 [toolchain]
 llvm_mingw = "20260922"
